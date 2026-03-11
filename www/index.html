@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>学习奖励时钟</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-theme="doraemon">
+  <div class="app-shell">
+    <header class="app-top">
+      <div class="top-pill">
+        <div class="top-brand">
+          <div class="top-copy">
+            <span class="top-kicker">任务栏 - 未来道具控制台</span>
+          </div>
+          <div class="top-mascot" aria-hidden="true">
+            <img class="mascot-photo mascot-photo-top" src="./assets/doraemon-wave.jpg" alt="哆啦A梦插图">
+          </div>
+        </div>
+        <div class="theme-switcher" aria-label="切换主题">
+          <span class="theme-switcher-label">主题</span>
+          <div id="theme-pills" class="theme-pills"></div>
+          <select id="theme-select" class="theme-select-native" aria-label="切换主题"></select>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="card-track" class="card-track">
+        <section class="panel feature-card timer-panel">
+          <div class="panel-shell">
+            <div class="card-head">
+              <div class="section-title">
+                <p class="eyebrow">计时中心</p>
+                <h2>专注学习</h2>
+              </div>
+              <div class="hero-badge" aria-hidden="true">
+                <span>铃铛舱</span>
+              </div>
+            </div>
+
+            <div class="timer-display cockpit-card">
+              <p id="timer-label">准备开始</p>
+              <strong id="timer-value">00:00:00</strong>
+              <strong id="session-amount">¥0.0000</strong>
+              <span id="timer-hint"></span>
+            </div>
+
+            <button id="timer-button" class="timer-button" type="button">
+              <span class="button-icon">铃</span>
+              <span id="timer-button-text">开始学习</span>
+            </button>
+
+            <div class="quick-stats">
+              <article class="stat-card stat-card-wide cockpit-card">
+                <div class="stat-pair">
+                  <span>今日累计</span>
+                  <strong id="today-duration">0分钟</strong>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-pair">
+                  <span>本月累计</span>
+                  <strong id="month-duration">0小时</strong>
+                </div>
+              </article>
+            </div>
+
+            <div class="quick-expense-card cockpit-card">
+              <div class="subsection-head">
+                <div class="section-title compact-title">
+                  <p class="eyebrow">顺手记账</p>
+                  <h2></h2>
+                </div>
+                <button id="expense-detail-button" class="text-link-button" type="button">记账明细</button>
+              </div>
+              <form id="expense-form" class="settings-form quick-expense-form two-column-form">
+                <label>
+                  <span>消费金额</span>
+                  <input id="expense-amount" type="number" min="0" step="0.01" placeholder="25.5">
+                </label>
+                <label>
+                  <span>消费内容</span>
+                  <input id="expense-note" type="text" maxlength="30" placeholder="奶茶 / 文具">
+                </label>
+                <button type="submit" class="save-button full-width-button">添加消费记录</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel feature-card calendar-panel">
+          <div class="panel-shell">
+            <div class="calendar-header">
+              <div class="section-title">
+                <p class="eyebrow">学习日历</p>
+                <h2 id="calendar-title">2026年3月</h2>
+              </div>
+              <span class="panel-badge">能量日历</span>
+            </div>
+            <div class="calendar-controls cockpit-card">
+              <div class="calendar-nav">
+                <button id="prev-month" type="button" aria-label="上个月">‹</button>
+                <button id="next-month" type="button" aria-label="下个月">›</button>
+              </div>
+              <p class="calendar-copy">学习越多，日期能量越亮</p>
+            </div>
+            <div class="weekday-row">
+              <span>一</span>
+              <span>二</span>
+              <span>三</span>
+              <span>四</span>
+              <span>五</span>
+              <span>六</span>
+              <span>日</span>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+          </div>
+        </section>
+
+        <section class="panel feature-card expense-panel">
+          <div class="panel-shell">
+            <div class="card-head">
+              <div class="section-title">
+                <p class="eyebrow">消费记录</p>
+                <h2>本月支出</h2>
+              </div>
+              <span class="panel-badge">修正舱</span>
+            </div>
+
+            <div class="expense-list-card cockpit-card">
+              <div class="month-summary-head">
+                <span>全部明细</span>
+                <strong id="expense-count">0笔</strong>
+              </div>
+              <div id="expense-list" class="expense-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel feature-card reward-panel">
+          <div class="panel-shell">
+            <div class="card-head">
+              <div class="section-title">
+                <p class="eyebrow">奖励设置</p>
+                <h2>月度目标</h2>
+              </div>
+              <span class="panel-badge">能量槽</span>
+            </div>
+
+            <form id="settings-form" class="settings-form two-column-form">
+              <label>
+                <span>目标时长（小时）</span>
+                <input id="goal-hours" type="number" min="1" step="1" placeholder="40">
+              </label>
+              <label>
+                <span>奖励金额（元）</span>
+                <input id="reward-amount" type="number" min="0" step="1" placeholder="200">
+              </label>
+              <button type="submit" class="save-button full-width-button">保存本月目标</button>
+            </form>
+
+            <div class="reward-summary">
+              <article class="reward-card cockpit-card">
+                <span>本月进度，按目标推进</span>
+                <strong id="progress-text">0%</strong>
+                <div class="progress-bar">
+                  <div id="progress-fill" class="progress-fill"></div>
+                </div>
+              </article>
+              <article class="reward-card cockpit-card">
+                <span>本月净奖励，已扣除消费</span>
+                <strong id="net-amount">¥0.00</strong>
+                <p id="net-status">已扣除本月消费</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel feature-card dream-panel">
+          <div class="panel-shell">
+            <div class="card-head">
+              <div class="section-title">
+                <p class="eyebrow">长期目标</p>
+                <h2>梦想金额</h2>
+              </div>
+              <span class="panel-badge">梦想雷达</span>
+            </div>
+
+            <form id="dream-form" class="settings-form two-column-form">
+              <label>
+                <span>目标名字</span>
+                <input id="dream-name" type="text" maxlength="20" placeholder="新电脑 / 漫画全集">
+              </label>
+              <label>
+                <span>梦想金额（元）</span>
+                <input id="dream-amount" type="number" min="0" step="1" placeholder="2999">
+              </label>
+              <button type="submit" class="save-button full-width-button">保存梦想金额</button>
+            </form>
+
+            <div class="dream-card cockpit-card">
+              <div class="dream-head">
+                <div>
+                  <span id="dream-title">梦想进度</span>
+                </div>
+                <div class="dream-gadget">竹蜻蜓仪表</div>
+              </div>
+              <div class="dream-progress-block">
+                <div class="dream-progress-copy">
+                  <div class="dream-progress-meta">
+                    <strong id="dream-percent">0%</strong>
+                    <strong id="dream-earned">¥0 / ¥0</strong>
+                    <span>总进度</span>
+                  </div>
+                </div>
+                <div class="progress-bar dream-progress">
+                  <div id="dream-progress-fill" class="progress-fill"></div>
+                </div>
+              </div>
+              <div class="dream-milestones" aria-hidden="true">
+                <div class="milestone-track">
+                  <span class="milestone-line"></span>
+                  <span id="milestone-progress" class="milestone-progress"></span>
+                  <span class="milestone-point is-active"></span>
+                  <span class="milestone-point" data-stage="25"></span>
+                  <span class="milestone-point" data-stage="50"></span>
+                  <span class="milestone-point" data-stage="75"></span>
+                  <span class="milestone-point" data-stage="100"></span>
+                </div>
+                <div class="milestone-labels">
+                  <span>开始</span>
+                  <span>第一桶金</span>
+                  <span>一半</span>
+                  <span>快达成</span>
+                  <span>梦想达成</span>
+                </div>
+              </div>
+
+              <p id="dream-status">设置一个长期目标，让每个月的努力都能累积起来。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="card-dots" class="card-dots" aria-label="卡片导航">
+        <button class="card-dot is-active" type="button" data-index="0" aria-label="计时卡片"></button>
+        <button class="card-dot" type="button" data-index="1" aria-label="日历卡片"></button>
+        <button class="card-dot" type="button" data-index="2" aria-label="消费卡片"></button>
+        <button class="card-dot" type="button" data-index="3" aria-label="月度目标卡片"></button>
+        <button class="card-dot" type="button" data-index="4" aria-label="长期目标卡片"></button>
+      </div>
+    </main>
+  </div>
+
+  <template id="day-cell-template">
+    <article class="day-cell">
+      <span class="day-number"></span>
+      <strong class="day-duration"></strong>
+    </article>
+  </template>
+
+  <template id="expense-item-template">
+    <article class="expense-item">
+      <div class="expense-item-copy">
+        <span class="expense-item-note"></span>
+        <p class="expense-item-date"></p>
+      </div>
+      <div class="expense-item-actions">
+        <strong class="expense-item-amount"></strong>
+        <button class="expense-delete" type="button">删除</button>
+      </div>
+    </article>
+  </template>
+
+  <div id="reward-burst" class="reward-burst" aria-hidden="true">
+    <div class="reward-burst-card">
+      <span class="burst-icon">铃</span>
+      <strong id="burst-amount">+¥0.0000</strong>
+      <p>本次学习奖励已入账</p>
+    </div>
+  </div>
+
+  <script src="./themes/themes.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+android/
+dist/
+build/
+.idea/
+.vscode/
+*.log
+*.apk
+*.aab
+.DS_Store
+Thumbs.db
