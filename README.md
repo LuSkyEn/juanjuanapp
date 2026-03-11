@@ -57,8 +57,10 @@ npx cap copy android
 - LocalStorage
 - Capacitor
 
-## 上传 GitHub 建议
+## 注意
 
-- 直接上传整个 `github-upload/juanjuan-app` 目录
-- 不要上传本地 `node_modules`
-- Android 工程建议按需重新生成，避免提交构建产物
+- 纯ai写的
+- 现在还有很多问题
+- 第三个黑夜主题还有很多问题
+- 消费明细，明细的那一块不能左右滑，请在上面一点滑动
+- 还有很多错误没发现，嘻嘻
